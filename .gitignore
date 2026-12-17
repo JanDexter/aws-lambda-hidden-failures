@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# AWS SAM and local configuration
+.aws-sam/
+.aws/
+samconfig*.toml
+samconfig*.yaml
+samconfig*.yml
+.env
+.env.*
+env.json
+credentials
+credentials.*
+*.pem
+*.key
+
+# Editors and archives
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.zip

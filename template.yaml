@@ -1,0 +1,62 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Seat availability demo with IAM access and sampled tracing.
+Globals:
+  Function:
+    Runtime: python3.12
+    MemorySize: 128
+    Tracing: Active
+Resources:
+  SeatsApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: lab
+      TracingEnabled: true
+      Auth:
+        DefaultAuthorizer: AWS_IAM
+        InvokeRole: NONE
+  Worker:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: worker.handler
+      Timeout: 5
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: api.handler
+      Timeout: 15
+      Environment:
+        Variables:
+          WORKER_NAME: !Ref Worker
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: lambda:InvokeFunction
+              Resource: !GetAtt Worker.Arn
+      Events:
+        Seats:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SeatsApi
+            Path: /seats
+            Method: get
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ApiFunction}'
+      RetentionInDays: 3
+  WorkerLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Worker}'
+      RetentionInDays: 3
+Outputs:
+  ApiId:
+    Value: !Ref SeatsApi
+  ApiLogGroup:
+    Value: !Ref ApiLogs
+  WorkerLogGroup:
+    Value: !Ref WorkerLogs
