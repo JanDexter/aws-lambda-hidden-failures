@@ -167,7 +167,4 @@ sam delete --stack-name seat-check-lab --region us-east-1
 
 ## Related AWS Builder Center article
 
-**Your API Returned 200 OK. Did It Actually Work?**
-
-Article URL pending publication.
-<!-- Replace with the AWS Builder Center article URL. -->
+[Your API Returned 200 OK. Did It Actually Work?](https://builder.aws.com/content/3Nbc6IjTGHIYSAHNQZvZDlXiawo/your-api-returned-200-ok-did-it-actually-work)
